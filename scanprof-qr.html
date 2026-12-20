@@ -50,6 +50,13 @@
       color:#cbd5f5;
     }
   </style>
+<script>
+// Ouverte depuis le carnet EPS : mêmes données que l'application affichée dessous. Ouverte seule, rien ne change.
+try {
+  const app = parent !== window && parent.CarnetKit && parent.CarnetKit.on ? parent : null;
+  if (app) for (const k of ['localStorage', 'sessionStorage']) { const store = app[k]; Object.defineProperty(window, k, {configurable: true, get: () => store}); }
+} catch (e) {}
+</script>
 </head>
 <body>
   <div class="bar">
